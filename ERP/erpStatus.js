@@ -4,12 +4,11 @@ const API_URL = process.env.API_URL;
 
 async function isErpOnline() {
   try {
-    const { authToken } = await login();
+    const { authHeader } = await login();
     const url = `${API_URL}/api/method/frappe.ping`; // Use frappe.ping for reliability
     const response = await axios.get(url, {
       headers: {
-        Cookie: authToken,
-        Expect: null, // Disable Expect header to avoid 417 error
+        Authorization: authHeader,
       },
     });
     console.log(

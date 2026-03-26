@@ -21,7 +21,7 @@ if (!fs.existsSync(EMPLOYEE_FILE_PATH)) {
 }
 
 let lastEmployeeData = JSON.parse(fs.readFileSync(EMPLOYEE_FILE_PATH, "utf-8"));
-async function fetchAllEmployees(authToken) {
+async function fetchAllEmployees(authHeader) {
   const limit = 100;
   let offset = 0;
   let allEmployees = [];
@@ -30,7 +30,7 @@ async function fetchAllEmployees(authToken) {
     const url = `${API_URL}/api/resource/Employee?fields=["employee", "employee_name", "status", "attendance_device_id"]&limit_start=${offset}&limit_page_length=${limit}`;
 
     const response = await axios.get(url, {
-      headers: { Cookie: authToken },
+      headers: { Authorization: authHeader },
     });
 
     const employees = response.data.data;
@@ -45,11 +45,11 @@ async function fetchAllEmployees(authToken) {
 }
 
 async function fetchAndLogEmployees() {
-  const { authToken } = await login();
+  const { authHeader } = await login();
 
   console.log("Fetching all employee data...");
   try {
-    const employees = await fetchAllEmployees(authToken);
+    const employees = await fetchAllEmployees(authHeader);
     console.log(`Fetched ${employees.length} employees.`);
 
     const newEmployeeData = employees

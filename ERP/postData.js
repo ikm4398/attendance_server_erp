@@ -3,15 +3,13 @@ const axios = require("axios");
 const { login } = require("./login");
 const API_URL = process.env.API_URL;
 
-async function checkExistingCheckin(employee, timestamp) {
-  const { authToken } = await login();
+async function checkExistingCheckin(authHeader, employee, timestamp) {
   const url = `${API_URL}/api/resource/Employee Checkin?filters=[["employee", "=", "${employee}"], ["time", "=", "${timestamp}"]]`;
 
   try {
     const response = await axios.get(url, {
       headers: {
-        Cookie: authToken,
-        Expect: null, // Disable Expect header
+        Authorization: authHeader,
       },
     });
     return response.data.data.length > 0;
@@ -22,10 +20,10 @@ async function checkExistingCheckin(employee, timestamp) {
 }
 
 async function postData(data) {
-  const { authToken } = await login();
+  const { authHeader } = await login();
   const { employee, time } = data;
 
-  if (await checkExistingCheckin(employee, time)) {
+  if (await checkExistingCheckin(authHeader, employee, time)) {
     console.log("Check-in already exists, skipping.");
     return;
   }
@@ -33,8 +31,7 @@ async function postData(data) {
   const url = `${API_URL}/api/resource/Employee Checkin`;
   const headers = {
     "Content-Type": "application/json",
-    Cookie: authToken,
-    Expect: null, // Disable Expect header
+    Authorization: authHeader,
   };
 
   try {

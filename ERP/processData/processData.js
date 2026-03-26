@@ -23,16 +23,16 @@ const processLogs = (log) => {
   const formattedTime = log.timestamp.slice(0, 19);
 
   // Array of day names for custom day conversion
-  const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  const customDay = dayNames[timestamp.getDay()];
+  // const dayNames = [
+  //   "Sunday",
+  //   "Monday",
+  //   "Tuesday",
+  //   "Wednesday",
+  //   "Thursday",
+  //   "Friday",
+  //   "Saturday",
+  // ];
+  // const customDay = dayNames[timestamp.getDay()];
 
   // Return processed log data with employee info, formatted time, and day
   return {
@@ -40,10 +40,10 @@ const processLogs = (log) => {
     log_type: log.status === "0" ? "IN" : "OUT",
     device_id: log.employee_id.toString(),
     time: formattedTime,
-    custom_day: customDay,
+    // custom_day: customDay,
     //Default location Data(if not require remove it)
-    latitude: "26.4547555",
-    longitude: "87.2727071",
+    // latitude: "26.4547555",
+    // longitude: "87.2727071",
   };
 };
 
